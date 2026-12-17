@@ -33,7 +33,7 @@ const Education = () => {
           {education.map((item, index) => (
             <div
               key={item.institution}
-              className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(145deg,rgba(14,18,44,0.92),rgba(6,8,24,0.96))] p-6 shadow-[0_24px_80px_rgba(5,8,24,0.45)] backdrop-blur-xl md:p-8"
+              className="spotlight relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(145deg,rgba(14,18,44,0.92),rgba(6,8,24,0.96))] p-6 shadow-[0_24px_80px_rgba(5,8,24,0.45)] backdrop-blur-xl md:p-8"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.14),transparent_24%)]" />
               <div className="relative z-10 grid gap-6 md:grid-cols-[auto_1fr_auto] md:items-start">

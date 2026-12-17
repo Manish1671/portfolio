@@ -14,6 +14,14 @@ export const profile = {
   resumeLink: "/Manish-Tiwari-CV.pdf",
 };
 
+// Proof points shown in the hero. Concrete numbers beat adjectives.
+export const highlights = [
+  { value: "200+", label: "LeetCode problems solved" },
+  { value: "137+", label: "Automated tests in SkillLens" },
+  { value: "8.18", label: "CGPA at LPU" },
+  { value: "AWS", label: "Certified Solutions Architect" },
+];
+
 export const techStacks = [
   { icon: "html.svg", language: "HTML" },
   { icon: "css.svg", language: "CSS" },
@@ -42,6 +50,8 @@ export const techStacks = [
 export const projects = [
   {
     id: "shramasa",
+    category: "E-Commerce",
+    impact: "Live in production",
     Img: "/shramasa-preview.png",
     Title: "Shramasa — D2C E-Commerce Platform",
     Description:
@@ -59,6 +69,8 @@ export const projects = [
   },
   {
     id: "skilllens",
+    category: "EdTech",
+    impact: "137+ backend tests",
     Img: "/skilllens-preview.png",
     Title: "SkillLens — Adaptive DSA Learning Platform",
     Description:

@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Award, ArrowRight, Boxes, Code2, ExternalLink, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import CardProject from "../components/CardProject";
@@ -15,7 +16,25 @@ const FEATURED_METRICS = [
 
 export default function PortfolioShowcase() {
   const featuredProject = projects[0];
-  const supportingProjects = projects.slice(1);
+  const [filter, setFilter] = useState("All");
+
+  const categories = useMemo(
+    () => ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))],
+    []
+  );
+
+  // Filtering only helps once there are enough projects to sort through
+  const showFilters = projects.length >= 4 && categories.length > 2;
+
+  // "All" skips the featured project (it is already shown above);
+  // a specific category shows every match so nothing is hidden.
+  const visibleProjects = useMemo(
+    () =>
+      filter === "All"
+        ? projects.slice(1)
+        : projects.filter((p) => p.category === filter),
+    [filter]
+  );
 
   return (
     <SectionTransition
@@ -38,7 +57,7 @@ export default function PortfolioShowcase() {
         </div>
 
         {featuredProject && (
-          <div className="relative overflow-hidden rounded-[34px] border border-white/10 bg-[linear-gradient(145deg,rgba(13,18,44,0.92),rgba(6,8,24,0.96))] p-6 shadow-[0_28px_90px_rgba(5,8,24,0.48)] backdrop-blur-2xl md:p-8 lg:p-10">
+          <div className="spotlight relative overflow-hidden rounded-[34px] border border-white/10 bg-[linear-gradient(145deg,rgba(13,18,44,0.92),rgba(6,8,24,0.96))] p-6 shadow-[0_28px_90px_rgba(5,8,24,0.48)] backdrop-blur-2xl md:p-8 lg:p-10">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.16),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.14),transparent_24%)]" />
 
             <div className="relative z-10 mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -140,24 +159,69 @@ export default function PortfolioShowcase() {
         )}
 
         <div className="mt-16">
-          <div className="mb-7 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-violet-200">
-              <Code2 className="h-5 w-5" />
+          <div className="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-violet-200">
+                <Code2 className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.24em] text-slate-500">
+                  More Work
+                </p>
+                <h3 className="text-2xl font-semibold text-white">
+                  {filter === "All" ? "Supporting projects" : `${filter} projects`}
+                </h3>
+              </div>
             </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-500">
-                More Work
-              </p>
-              <h3 className="text-2xl font-semibold text-white">
-                Supporting projects
-              </h3>
+
+            {showFilters && (
+            <div
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="inline-flex flex-wrap gap-1 rounded-2xl border border-white/10 bg-white/5 p-1 backdrop-blur-xl"
+            >
+              {categories.map((cat) => {
+                const selected = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setFilter(cat)}
+                    className={`relative rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                      selected ? "text-white" : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="project-filter-pill"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#6366f1]/70 to-[#a855f7]/70"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
             </div>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {supportingProjects.map((project) => (
-              <CardProject
+          <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project) => (
+              <motion.div
                 key={project.id}
+                layout
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+              <CardProject
+                category={project.category}
+                impact={project.impact}
                 Img={project.Img}
                 Title={project.Title}
                 Description={project.Description}
@@ -166,8 +230,10 @@ export default function PortfolioShowcase() {
                 TechStack={project.TechStack}
                 imageFit={project.imageFit}
               />
+              </motion.div>
             ))}
-          </div>
+            </AnimatePresence>
+          </motion.div>
         </div>
 
         <div id="Certificates" className="mt-20 scroll-mt-28">

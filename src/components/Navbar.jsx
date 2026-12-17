@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
+import { openCommandPalette } from "./CommandPalette";
 import { profile } from "../data/portfolioData";
 
 const Navbar = () => {
@@ -44,7 +45,7 @@ const Navbar = () => {
             }
         };
 
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
@@ -143,12 +144,32 @@ const Navbar = () => {
                                 />
                             </a>
                         ))}
+                        <button
+                            type="button"
+                            onClick={openCommandPalette}
+                            aria-label="Open command palette"
+                            className="hidden lg:inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-400 transition-all duration-300 hover:border-violet-400/40 hover:text-white"
+                        >
+                            <Search className="h-3.5 w-3.5" />
+                            <kbd className="font-mono-code whitespace-nowrap text-[0.68rem]">Ctrl K</kbd>
+                        </button>
                     </div>
                 </div>
     
                 {/* Mobile Menu Button */}
-                <div className="md:hidden">
+                <div className="md:hidden flex items-center gap-1">
                     <button
+                        type="button"
+                        onClick={openCommandPalette}
+                        aria-label="Search the site"
+                        className="p-2 text-[#e2d3fd] hover:text-white"
+                    >
+                        <Search className="w-5 h-5" />
+                    </button>
+                    <button
+                        type="button"
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
                         onClick={() => setIsOpen(!isOpen)}
                         className={`relative p-2 text-[#e2d3fd] hover:text-white transition-transform duration-300 ease-in-out transform ${
                             isOpen ? "rotate-90 scale-125" : "rotate-0 scale-100"

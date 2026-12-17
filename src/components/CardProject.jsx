@@ -11,25 +11,25 @@ const CardProject = ({
   TechStack = [],
   featured = false,
   imageFit = "cover",
+  category,
+  impact,
 }) => {
   const handleLiveDemo = (e) => {
     if (!ProjectLink) {
       e.preventDefault();
-      alert("Live demo link is not available");
     }
   };
 
   const handleDetails = (e) => {
     if (!id) {
       e.preventDefault();
-      alert("Project details are not available");
     }
   };
 
   return (
     <div className="group relative w-full">
       <div
-        className={`relative overflow-hidden ${
+        className={`spotlight relative overflow-hidden ${
           featured ? "rounded-[28px]" : "rounded-[24px]"
         } border border-white/10 bg-[linear-gradient(145deg,rgba(15,20,42,0.96),rgba(8,10,25,0.96))] backdrop-blur-lg shadow-[0_24px_80px_rgba(5,8,24,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/25 hover:shadow-[0_26px_90px_rgba(76,29,149,0.22)]`}
       >
@@ -54,6 +54,20 @@ const CardProject = ({
               }`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#030014]/70 via-transparent to-transparent"></div>
+            {(category || impact) && (
+              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2">
+                {category && (
+                  <span className="rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-violet-200 backdrop-blur-md">
+                    {category}
+                  </span>
+                )}
+                {impact && (
+                  <span className="font-mono-code rounded-full border border-emerald-400/25 bg-emerald-950/60 px-2.5 py-1 text-[0.68rem] text-emerald-200 backdrop-blur-md">
+                    {impact}
+                  </span>
+                )}
+              </div>
+            )}
             {featured && (
               <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/35 px-3 py-1.5 backdrop-blur-md">
                 <Sparkles className="w-4 h-4 text-purple-300" />

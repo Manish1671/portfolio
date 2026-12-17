@@ -13,6 +13,8 @@ import WelcomeScreen from "./Pages/WelcomeScreen";
 import SkillsPage from "./Pages/Skills";
 import { AnimatePresence } from "framer-motion";
 import { profile } from "./data/portfolioData";
+import CommandPalette from "./components/CommandPalette";
+import useSpotlight from "./components/useSpotlight";
 
 const Footer = () => (
   <footer>
@@ -78,6 +80,7 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
       {!showWelcome && (
         <>
           <ScrollProgress />
+          <CommandPalette />
           <Navbar />
           <AnimatedBackground />
           <Home />
@@ -100,8 +103,26 @@ const ProjectPageLayout = () => (
   </>
 );
 
+// Only play the intro once per browser session so returning visitors
+// (and anyone coming back from a project page) get straight to the content.
+const hasSeenIntro = () => {
+  try {
+    return sessionStorage.getItem("intro-seen") === "1";
+  } catch {
+    return false;
+  }
+};
+
 function App() {
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [showWelcome, setShowWelcomeState] = useState(() => !hasSeenIntro());
+  useSpotlight();
+
+  const setShowWelcome = React.useCallback((value) => {
+    if (!value) {
+      try { sessionStorage.setItem("intro-seen", "1"); } catch { /* ignore */ }
+    }
+    setShowWelcomeState(value);
+  }, []);
 
   return (
     <BrowserRouter>

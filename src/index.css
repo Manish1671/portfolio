@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -312,3 +312,73 @@ a {
 	user-select: none;
 	cursor: default;
   } */
+
+
+/* ── Cursor spotlight on glass cards ─────────────────────────────────── */
+.spotlight::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	background: radial-gradient(
+		420px circle at var(--mx, 50%) var(--my, 50%),
+		rgba(168, 85, 247, 0.14),
+		rgba(99, 102, 241, 0.06) 40%,
+		transparent 70%
+	);
+	z-index: 1;
+}
+
+.spotlight:hover::before {
+	opacity: 1;
+}
+
+/* Glowing border that follows the cursor */
+.spotlight::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	background: radial-gradient(
+		260px circle at var(--mx, 50%) var(--my, 50%),
+		rgba(196, 181, 253, 0.55),
+		transparent 70%
+	);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	z-index: 2;
+}
+
+.spotlight:hover::after {
+	opacity: 1;
+}
+
+.font-mono-code {
+	font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+/* ── Accessibility: honour reduced-motion preferences ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+	outline: 2px solid rgba(167, 139, 250, 0.8);
+	outline-offset: 3px;
+}

@@ -73,7 +73,7 @@ const SkillTag = memo(({ name }) => (
 const SkillCard = memo(({ group }) => {
   const Icon = group.icon;
   return (
-    <div className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(145deg,rgba(18,24,52,0.9),rgba(7,10,26,0.92))] p-6 shadow-[0_16px_48px_rgba(5,8,24,0.45)] transition-transform duration-300 hover:-translate-y-1">
+    <div className="spotlight group relative overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(145deg,rgba(18,24,52,0.9),rgba(7,10,26,0.92))] p-6 shadow-[0_16px_48px_rgba(5,8,24,0.45)] transition-transform duration-300 hover:-translate-y-1">
       {/* ambient glow */}
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -99,7 +99,7 @@ const SkillCard = memo(({ group }) => {
 });
 
 const AchievementCard = memo(({ item }) => (
-  <div className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(145deg,rgba(18,24,52,0.9),rgba(7,10,26,0.92))] p-6 shadow-[0_16px_48px_rgba(5,8,24,0.45)] transition-transform duration-300 hover:-translate-y-1">
+  <div className="spotlight group relative overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(145deg,rgba(18,24,52,0.9),rgba(7,10,26,0.92))] p-6 shadow-[0_16px_48px_rgba(5,8,24,0.45)] transition-transform duration-300 hover:-translate-y-1">
     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.10),transparent_50%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
     <div className="relative z-10 flex gap-4">
       <span className="flex-shrink-0 text-3xl">{item.icon}</span>

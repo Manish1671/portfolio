@@ -1,7 +1,8 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Command, Download } from "lucide-react";
 import TechOrb from "../components/TechOrb";
-import { certificates, education, profile, projects } from "../data/portfolioData";
+import { highlights, profile } from "../data/portfolioData";
+import { openCommandPalette } from "../components/CommandPalette";
 
 const CTAButton = memo(({ href, icon: Icon, label, primary = false, download }) => (
   <a
@@ -20,12 +21,13 @@ const CTAButton = memo(({ href, icon: Icon, label, primary = false, download }) 
 
 // Animated count-up stat card
 const StatCard = memo(({ value, label }) => {
-  const [displayed, setDisplayed] = useState("0");
+  // Start with the real value so the number is never stuck at 0
+  const [displayed, setDisplayed] = useState(String(value));
   const ref = useRef(null);
   const animated = useRef(false);
 
   // Parse numeric part if value looks like "4+"
-  const numericMatch = String(value).match(/^(\d+)/);
+  const numericMatch = String(value).match(/^(\d+)(?![.\d])/);
   const numericTarget = numericMatch ? parseInt(numericMatch[1], 10) : null;
   const suffix = numericMatch ? String(value).slice(numericMatch[1].length) : "";
 
@@ -37,6 +39,7 @@ const StatCard = memo(({ value, label }) => {
         if (entry.isIntersecting && !animated.current) {
           animated.current = true;
           let start = 0;
+          setDisplayed(`0${suffix}`);
           const duration = 900;
           const step = 16;
           const steps = Math.ceil(duration / step);
@@ -59,7 +62,7 @@ const StatCard = memo(({ value, label }) => {
   }, [numericTarget, suffix, value]);
 
   return (
-    <div ref={ref} className="rounded-[22px] border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-xl">
+    <div ref={ref} className="spotlight relative overflow-hidden rounded-[22px] border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-xl">
       <p className="text-xl font-semibold text-white sm:text-2xl">{displayed || value}</p>
       <p className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500 sm:text-sm">
         {label}
@@ -74,15 +77,6 @@ const Home = () => {
   const [wordIndex, setWordIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
-
-  const stats = useMemo(
-    () => [
-      { value: `${projects.length}+`, label: "Projects" },
-      { value: `${certificates.length}+`, label: "Certificates" },
-      { value: education[0]?.score ?? "CGPA: 8.18", label: "Current CGPA" },
-    ],
-    []
-  );
 
   const focusTags = useMemo(
     () => ["Full-stack systems", "Analytics dashboards", "Problem solving"],
@@ -220,6 +214,17 @@ const Home = () => {
                     download
                   />
                 </div>
+
+                <button
+                  type="button"
+                  onClick={openCommandPalette}
+                  className="mt-5 hidden items-center gap-2 text-xs text-slate-500 transition-colors hover:text-slate-300 sm:inline-flex"
+                >
+                  <Command className="h-3.5 w-3.5" />
+                  Press
+                  <kbd className="font-mono-code whitespace-nowrap rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[0.7rem] text-slate-300">Ctrl K</kbd>
+                  to explore this site from your keyboard
+                </button>
               </div>
 
               <div className="relative flex items-center justify-center mt-10 lg:mt-0" data-aos="fade-left" data-aos-delay="180">
@@ -230,11 +235,11 @@ const Home = () => {
             </div>
 
             <div
-              className="mt-10 grid gap-4 sm:grid-cols-3"
+              className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4"
               data-aos="fade-up"
               data-aos-delay="980"
             >
-              {stats.map((stat) => (
+              {highlights.map((stat) => (
                 <StatCard key={stat.label} {...stat} />
               ))}
             </div>

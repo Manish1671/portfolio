@@ -180,7 +180,7 @@ const AboutPage = () => {
               {strengths.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-[26px] border border-white/10 bg-white/5 p-5 backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1"
+                  className="spotlight relative overflow-hidden rounded-[26px] border border-white/10 bg-white/5 p-5 backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6366f1]/25 to-[#a855f7]/25 text-violet-200">
                     <item.icon className="h-5 w-5" />
