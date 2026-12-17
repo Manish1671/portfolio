@@ -177,7 +177,7 @@ export default function PortfolioShowcase() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-violet-200 backdrop-blur-xl">
-            <span className="font-mono-code text-xs text-violet-300/70">04</span>
+            <span className="font-mono-code text-xs text-violet-300/70">05</span>
             <Boxes className="h-4 w-4" />
             Portfolio
           </div>
@@ -325,6 +325,7 @@ export default function PortfolioShowcase() {
                 key={stack.language}
                 TechStackIcon={stack.icon}
                 Language={stack.language}
+                invert={stack.invert}
               />
             ))}
           </div>

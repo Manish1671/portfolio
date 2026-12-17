@@ -1,65 +1,33 @@
 import React, { memo } from "react";
 import {
-  Code2,
-  Layers,
-  Wrench,
-  Users,
-  Trophy,
-  Star,
-  Sparkles,
   CheckCircle2,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  Layers,
+  Server,
+  Sparkles,
+  Trophy,
 } from "lucide-react";
 import SectionTransition from "../components/SectionTransition";
+import { achievements as achievementData, skillGroups as skillGroupData } from "../data/portfolioData";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
-const skillGroups = [
-  {
-    icon: Code2,
-    label: "Languages",
-    color: "from-[#6366f1] to-[#818cf8]",
-    glow: "rgba(99,102,241,0.18)",
-    skills: ["C++", "JavaScript", "C", "PHP", "Java"],
-  },
-  {
-    icon: Layers,
-    label: "Frameworks & Libraries",
-    color: "from-[#a855f7] to-[#c084fc]",
-    glow: "rgba(168,85,247,0.18)",
-    skills: ["HTML", "CSS", "React", "Node.js", "Express", "Tailwind CSS"],
-  },
-  {
-    icon: Wrench,
-    label: "Tools & Platforms",
-    color: "from-[#38bdf8] to-[#7dd3fc]",
-    glow: "rgba(56,189,248,0.18)",
-    skills: ["MongoDB", "Postman", "Git", "GitHub", "MySQL", "Power BI", "Tableau", "Excel"],
-  },
-  {
-    icon: Users,
-    label: "Soft Skills",
-    color: "from-[#34d399] to-[#6ee7b7]",
-    glow: "rgba(52,211,153,0.18)",
-    skills: ["Problem-Solving", "Team Player", "Adaptability"],
-  },
-];
+const groupStyle = {
+  languages: { icon: Code2, color: "from-[#6366f1] to-[#818cf8]", glow: "rgba(99,102,241,0.18)" },
+  backend: { icon: Server, color: "from-[#a855f7] to-[#c084fc]", glow: "rgba(168,85,247,0.18)" },
+  frontend: { icon: Layers, color: "from-[#ec4899] to-[#f472b6]", glow: "rgba(236,72,153,0.16)" },
+  databases: { icon: Database, color: "from-[#38bdf8] to-[#7dd3fc]", glow: "rgba(56,189,248,0.18)" },
+  cloud: { icon: Cloud, color: "from-[#f59e0b] to-[#fbbf24]", glow: "rgba(245,158,11,0.16)" },
+  core: { icon: Cpu, color: "from-[#34d399] to-[#6ee7b7]", glow: "rgba(52,211,153,0.18)" },
+};
 
-const achievements = [
-  {
-    icon: "🧩",
-    title: "50+ Problems on LeetCode & HackerRank",
-    description:
-      "Solved 50+ coding problems on LeetCode and HackerRank, sharpening algorithmic thinking across arrays, strings, recursion and more.",
-    highlight: "Nov '25",
-  },
-  {
-    icon: "🏆",
-    title: "Adobe Hackathon — Build & Connect Stage 2",
-    description:
-      "Qualified for Stage 2 of the 'Build and Connect' challenge in the Adobe Hackathon, showcasing innovative thinking and team collaboration.",
-    highlight: "Aug '25",
-  },
-];
+const skillGroups = skillGroupData.map((g) => ({ ...g, ...(groupStyle[g.key] || groupStyle.core) }));
+
+const achievementIcons = ["🧩", "🏆"];
+const achievements = achievementData.map((a, i) => ({ ...a, icon: achievementIcons[i] ?? "⭐" }));
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
@@ -125,7 +93,7 @@ const SkillsPage = () => (
       {/* ── Section header ── */}
       <div className="mb-12 flex flex-col gap-5 text-center lg:text-left">
         <div className="mx-auto lg:mx-0 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-violet-200 backdrop-blur-xl">
-          <span className="font-mono-code text-xs text-violet-300/70">02</span>
+          <span className="font-mono-code text-xs text-violet-300/70">03</span>
           <Sparkles className="h-4 w-4" />
           Skills &amp; Achievements
         </div>
@@ -140,7 +108,7 @@ const SkillsPage = () => (
       </div>
 
       {/* ── Skills grid ── */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {skillGroups.map((group) => (
           <SkillCard key={group.label} group={group} />
         ))}
@@ -152,7 +120,7 @@ const SkillsPage = () => (
           <Trophy className="h-5 w-5 text-violet-300" />
           <h3 className="text-xl font-semibold text-white">Achievements</h3>
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-2">
           {achievements.map((item) => (
             <AchievementCard key={item.title} item={item} />
           ))}

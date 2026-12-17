@@ -1,7 +1,10 @@
 import React from "react";
 import { BookOpenCheck, CheckCircle2, GraduationCap, MapPin, Sparkles } from "lucide-react";
 import SectionTransition from "../components/SectionTransition";
-import { education, training } from "../data/portfolioData";
+import { education } from "../data/portfolioData";
+
+// Summer training is not part of the master CV; keep the block available if it returns.
+const training = [];
 
 const Education = () => {
   return (
@@ -12,7 +15,7 @@ const Education = () => {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col gap-5 text-center lg:text-left">
           <div className="mx-auto lg:mx-0 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-violet-200 backdrop-blur-xl">
-            <span className="font-mono-code text-xs text-violet-300/70">03</span>
+            <span className="font-mono-code text-xs text-violet-300/70">04</span>
             <GraduationCap className="h-4 w-4" />
             Education
           </div>

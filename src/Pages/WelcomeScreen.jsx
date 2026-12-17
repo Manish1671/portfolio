@@ -125,7 +125,7 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
               animate={{ opacity: 1, y: 0, transition: { delay: 0.4, duration: 0.7 } }}
             >
               <p className="text-[0.72rem] uppercase tracking-[0.36em] text-violet-300/70">
-                Full-Stack Developer · Data Analytics · LPU
+                Full-Stack Engineer · AWS Certified · LPU
               </p>
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-semibold leading-[0.9] tracking-[-0.05em]">
                 <span className="block bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">

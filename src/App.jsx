@@ -4,6 +4,7 @@ import "./index.css";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Education from "./Pages/Education";
+import Experience from "./Pages/Experience";
 import AnimatedBackground from "./components/Background";
 import Navbar from "./components/Navbar";
 import Portofolio from "./Pages/Portofolio";
@@ -85,6 +86,7 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
           <AnimatedBackground />
           <Home />
           <About />
+          <Experience />
           <SkillsPage />
           <Education />
           <Portofolio />

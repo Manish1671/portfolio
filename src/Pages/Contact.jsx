@@ -29,13 +29,13 @@ const quickLinks = [
   },
   {
     label: "GitHub",
-    value: "github.com/Manish1671",
+    value: profile.githubLabel,
     href: profile.github,
     icon: Github,
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/manish-tiwari-1671",
+    value: profile.linkedinLabel,
     href: profile.linkedin,
     icon: Linkedin,
   },
@@ -118,7 +118,7 @@ const ContactPage = () => {
         <div className="mb-12 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-violet-200 backdrop-blur-xl">
-              <span className="font-mono-code text-xs text-violet-300/70">05</span>
+              <span className="font-mono-code text-xs text-violet-300/70">06</span>
               <MessageSquare className="h-4 w-4" />
               Contact
             </div>

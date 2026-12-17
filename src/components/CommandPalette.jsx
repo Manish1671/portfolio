@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   Award,
+  Briefcase,
   Boxes,
   Copy,
   CornerDownLeft,
@@ -41,6 +42,7 @@ const CommandPalette = () => {
     () => [
       { group: "Navigate", label: "Home", icon: Home, run: () => scrollTo("Home") },
       { group: "Navigate", label: "About me", icon: User, run: () => scrollTo("About") },
+      { group: "Navigate", label: "Experience", icon: Briefcase, run: () => scrollTo("Experience") },
       { group: "Navigate", label: "Skills & achievements", icon: Wrench, run: () => scrollTo("Skills") },
       { group: "Navigate", label: "Education", icon: GraduationCap, run: () => scrollTo("Education") },
       { group: "Navigate", label: "Projects", icon: Boxes, run: () => scrollTo("Portfolio") },

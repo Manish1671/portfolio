@@ -11,10 +11,10 @@ const Navbar = () => {
     const navItems = [
         { href: "#Home", label: "Home" },
         { href: "#About", label: "About" },
+        { href: "#Experience", label: "Experience" },
         { href: "#Skills", label: "Skills" },
         { href: "#Education", label: "Education" },
         { href: "#Portfolio", label: "Projects" },
-        { href: "#Certificates", label: "Certificates" },
         { href: profile.resumeLink, label: "Download CV", external: true },
         { href: "#Contact", label: "Contact" },
     ];

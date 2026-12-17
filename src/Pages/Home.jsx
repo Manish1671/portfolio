@@ -79,7 +79,7 @@ const Home = () => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const focusTags = useMemo(
-    () => ["Full-stack systems", "Analytics dashboards", "Problem solving"],
+    () => ["TypeScript · NestJS · Next.js", "FastAPI · PostgreSQL", "Docker · AWS · CI/CD"],
     []
   );
 
@@ -158,7 +158,7 @@ const Home = () => {
                   data-aos="fade-up"
                   data-aos-delay="310"
                 >
-                  Full-stack developer &amp; data enthusiast.
+                  Full-stack engineer shipping production software.
                 </p>
 
                 <div
@@ -177,8 +177,9 @@ const Home = () => {
                   data-aos="fade-up"
                   data-aos-delay="560"
                 >
-                  I design web applications, analytics dashboards, and practical
-                  software that feel modern, clear, and genuinely useful.
+                  I build secure APIs, clean data models and fast interfaces, and take
+                  them all the way to production. Currently freelancing on a live
+                  e-commerce platform for <span className="text-slate-200">Shramasa</span>.
                 </p>
 
                 <div

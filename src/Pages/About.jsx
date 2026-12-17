@@ -12,26 +12,26 @@ import { certificates, education, profile, projects } from "../data/portfolioDat
 import SectionTransition from "../components/SectionTransition";
 
 const focusAreas = [
-  "Full-stack web apps",
-  "Data dashboards",
-  "Problem solving",
+  "Backend & APIs",
+  "Full-stack products",
+  "Cloud & DevOps",
 ];
 
 const strengths = [
   {
     icon: Code2,
-    title: "Build with clarity",
-    text: "I enjoy turning practical ideas into reliable products with clean UI, thoughtful flows, and maintainable implementation.",
+    title: "Ship to production",
+    text: "Secure REST APIs, JWT and role-based access, verified payments, Docker and CI/CD — I build for real users, not just demos.",
   },
   {
     icon: Target,
-    title: "Solve with intent",
-    text: "From scheduling simulators to analytics dashboards, I like projects that connect technical depth with real user value.",
+    title: "Design for correctness",
+    text: "Clean PostgreSQL data models, versioned migrations and deterministic, testable logic make systems easy to trust and extend.",
   },
   {
     icon: GraduationCap,
-    title: "Learn continuously",
-    text: "My CSE background keeps me grounded in fundamentals while I keep expanding into full-stack and analytics work.",
+    title: "Strong fundamentals",
+    text: "DSA, OOP, DBMS, operating systems and networks from my CSE degree, sharpened by 300+ solved problems.",
   },
 ];
 
@@ -40,7 +40,7 @@ const AboutPage = () => {
     () => [
       {
         label: "CGPA in B.Tech CSE at LPU",
-        value: education[0]?.score?.replace(/^CGPA:\s*/, "") ?? "8.13",
+        value: education[0]?.score?.replace(/^CGPA:\s*/, "") ?? "8.34",
       },
       {
         label: "Live products shipped",
@@ -69,13 +69,12 @@ const AboutPage = () => {
           <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
               <h2 className="text-4xl font-semibold leading-tight text-white md:text-5xl lg:max-w-3xl">
-                Building useful software with a modern engineering mindset.
+                Engineering production-ready software, end to end.
               </h2>
             </div>
             <p className="text-sm leading-7 text-slate-400 md:text-base lg:text-right">
-              I focus on products that feel practical, polished, and easy to
-              understand, whether they are web platforms, dashboards, or
-              computer-science driven tools.
+              From the data model and APIs to the storefront and the deploy
+              pipeline — I own the whole path to production.
             </p>
           </div>
         </div>
@@ -88,30 +87,31 @@ const AboutPage = () => {
                 Hello, I&apos;m {profile.firstName}
               </p>
               <h3 className="max-w-2xl text-3xl font-semibold leading-[1.08] text-white md:text-4xl lg:text-[2.8rem]">
-                I build practical software with
+                I build software that is
                 <span className="bg-gradient-to-r from-violet-300 via-sky-300 to-cyan-300 bg-clip-text text-transparent">
                   {" "}
-                  clarity, usability,
+                  secure, scalable,
                 </span>
                 <br />
                 and
                 <span className="bg-gradient-to-r from-white via-violet-200 to-sky-200 bg-clip-text text-transparent">
                   {" "}
-                  real impact.
+                  actually shipped.
                 </span>
               </h3>
               <div className="mt-6 max-w-2xl space-y-4">
                 <p className="text-base leading-8 text-slate-300 md:text-lg">
                   I&apos;m a Computer Science and Engineering student at Lovely
-                  Professional University, growing across
-                  <span className="text-white"> full-stack development</span>,
-                  <span className="text-white"> data analytics</span>, and
-                  strong problem-solving fundamentals.
+                  Professional University and a
+                  <span className="text-white"> freelance software engineer</span>,
+                  working across
+                  <span className="text-white"> TypeScript, NestJS, Next.js, FastAPI</span> and
+                  <span className="text-white"> PostgreSQL</span>.
                 </p>
                 <p className="text-sm leading-7 text-slate-400 md:text-base">
-                  I enjoy turning ideas into thoughtful products, whether
-                  that&apos;s a booking platform, a dashboard, or a simulator
-                  built from core CS concepts.
+                  I recently shipped a live e-commerce platform for Shramasa,
+                  a skincare D2C brand, and built SkillLens, a placement-readiness
+                  platform. I&apos;m an AWS Certified Solutions Architect – Associate.
                 </p>
               </div>
 
@@ -203,14 +203,12 @@ const AboutPage = () => {
                 Current Momentum
               </p>
               <h3 className="mt-2 text-xl font-semibold text-white md:text-2xl">
-                Growing across full-stack development, analytics, and software
-                fundamentals.
+                Freelancing on Shramasa while finishing my B.Tech (expected 2027).
               </h3>
             </div>
             <div className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-5 py-3 text-sm text-slate-300">
               <Award className="h-4 w-4 text-violet-300" />
-              Building a portfolio that reflects both creativity and problem
-              solving.
+              Open to SDE internships and full-time roles.
             </div>
           </div>
         </div>
