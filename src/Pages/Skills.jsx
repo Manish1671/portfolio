@@ -47,10 +47,10 @@ const skillGroups = [
 const achievements = [
   {
     icon: "🧩",
-    title: "200+ LeetCode Problems Solved",
+    title: "50+ Problems on LeetCode & HackerRank",
     description:
-      "Consistently practised algorithmic problem-solving, covering arrays, trees, graphs, DP, and more on LeetCode.",
-    highlight: "200+ Problems",
+      "Solved 50+ coding problems on LeetCode and HackerRank, sharpening algorithmic thinking across arrays, strings, recursion and more.",
+    highlight: "Nov '25",
   },
   {
     icon: "🏆",
@@ -125,6 +125,7 @@ const SkillsPage = () => (
       {/* ── Section header ── */}
       <div className="mb-12 flex flex-col gap-5 text-center lg:text-left">
         <div className="mx-auto lg:mx-0 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-violet-200 backdrop-blur-xl">
+          <span className="font-mono-code text-xs text-violet-300/70">02</span>
           <Sparkles className="h-4 w-4" />
           Skills &amp; Achievements
         </div>

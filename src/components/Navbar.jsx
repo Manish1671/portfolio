@@ -14,7 +14,7 @@ const Navbar = () => {
         { href: "#Skills", label: "Skills" },
         { href: "#Education", label: "Education" },
         { href: "#Portfolio", label: "Projects" },
-        { href: "#Certificates", label: "Certification" },
+        { href: "#Certificates", label: "Certificates" },
         { href: profile.resumeLink, label: "Download CV", external: true },
         { href: "#Contact", label: "Contact" },
     ];

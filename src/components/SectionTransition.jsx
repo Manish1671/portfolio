@@ -35,11 +35,13 @@ const SectionTransition = ({ id, className = "", children, glow = true }) => {
   return (
     <motion.section
       id={id}
-      className={`section-transition relative ${className}`}
+      className={`section-transition relative scroll-mt-20 ${className}`}
       variants={sectionVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.18 }}
+      // "some" + a small margin: tall sections (e.g. Projects on mobile) can never
+      // have a fixed fraction visible at once, which left them stuck invisible.
+      viewport={{ once: true, amount: "some", margin: "0px 0px -12% 0px" }}
     >
       {glow && (
         <motion.div

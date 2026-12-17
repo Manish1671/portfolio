@@ -16,9 +16,9 @@ export const profile = {
 
 // Proof points shown in the hero. Concrete numbers beat adjectives.
 export const highlights = [
-  { value: "200+", label: "LeetCode problems solved" },
+  { value: "50+", label: "LeetCode & HackerRank problems" },
   { value: "137+", label: "Automated tests in SkillLens" },
-  { value: "8.18", label: "CGPA at LPU" },
+  { value: "8.13", label: "CGPA at LPU" },
   { value: "AWS", label: "Certified Solutions Architect" },
 ];
 
@@ -50,6 +50,7 @@ export const techStacks = [
 export const projects = [
   {
     id: "shramasa",
+    Highlights: ["Full-Stack Platform", "Production Ready", "Premium UI/UX"],
     category: "E-Commerce",
     impact: "Live in production",
     Img: "/shramasa-preview.png",
@@ -69,6 +70,7 @@ export const projects = [
   },
   {
     id: "skilllens",
+    Highlights: ["Adaptive Learning", "Explainable Recommendations", "Fully Tested"],
     category: "EdTech",
     impact: "137+ backend tests",
     Img: "/skilllens-preview.png",
@@ -115,25 +117,40 @@ export const certificates = [
   },
 ];
 
+// Summer training from the CV
+export const training = [
+  {
+    title: "Data Analytics Essentials",
+    issuer: "Lovely Professional University",
+    period: "Jun 2025 – Jul 2025",
+    points: [
+      "Summer training covering SQL, Python, Tableau and Power BI.",
+      "Hands-on data cleaning, exploratory data analysis and optimised SQL queries.",
+      "Built interactive Tableau and Power BI dashboards to derive actionable insights.",
+    ],
+    tags: ["SQL", "Python", "Tableau", "Power BI"],
+  },
+];
+
 export const education = [
   {
     institution: "Lovely Professional University",
     degree: "Bachelor of Technology in Computer Science and Engineering",
-    period: "Since August 2023",
+    period: "Aug 2023 – Present",
     location: "Phagwara, Punjab",
-    score: "CGPA: 8.18",
+    score: "CGPA: 8.13",
   },
   {
     institution: "Dr. D. Y. Patil Arts, Commerce & Science College",
     degree: "Intermediate",
-    period: "2021 - 2023",
+    period: "Jul 2019 – Mar 2021",
     location: "Pune, Maharashtra",
     score: "Percentage: 87.83%",
   },
   {
     institution: "The Arhana's Rosary School",
     degree: "Matriculation",
-    period: "2020 - 2021",
+    period: "Jun 2018 – Mar 2019",
     location: "Pune, Maharashtra",
     score: "Percentage: 75.8%",
   },

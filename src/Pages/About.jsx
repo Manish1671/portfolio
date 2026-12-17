@@ -8,7 +8,7 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import { certificates, profile, projects } from "../data/portfolioData";
+import { certificates, education, profile, projects } from "../data/portfolioData";
 import SectionTransition from "../components/SectionTransition";
 
 const focusAreas = [
@@ -36,25 +36,23 @@ const strengths = [
 ];
 
 const AboutPage = () => {
-  const stats = useMemo(() => {
-    const startYear = 2023;
-    const years = Math.max(new Date().getFullYear() - startYear, 1);
-
-    return [
+  const stats = useMemo(
+    () => [
       {
-        label: "Projects built",
-        value: `${projects.length}+`,
+        label: "CGPA in B.Tech CSE at LPU",
+        value: education[0]?.score?.replace(/^CGPA:\s*/, "") ?? "8.13",
       },
       {
-        label: "Certificates earned",
-        value: `${certificates.length}+`,
+        label: "Live products shipped",
+        value: `${projects.filter((p) => p.Link).length}`,
       },
       {
-        label: "Years learning and building",
-        value: `${years}+`,
+        label: "Certifications earned",
+        value: `${certificates.length}`,
       },
-    ];
-  }, []);
+    ],
+    []
+  );
 
   return (
     <SectionTransition
@@ -64,6 +62,7 @@ const AboutPage = () => {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col gap-5 text-center lg:text-left">
           <div className="mx-auto lg:mx-0 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-violet-200 backdrop-blur-xl">
+            <span className="font-mono-code text-xs text-violet-300/70">01</span>
             <Sparkles className="h-4 w-4" />
             About Me
           </div>
